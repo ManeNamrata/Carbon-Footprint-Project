@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Carbon Footprint Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- PROGRESS BAR -->
+    <div class="progress-bar"><div id="progress"></div></div>
+
+    <!-- STEP 0: NAME -->
+    <div id="step0" class="card show">
+        <h1 class="title">🌍 Calculate Your Carbon Footprint</h1>
+        <p class="subtitle">Enter your name to begin your journey toward sustainability.</p>
+
+        <input type="text" id="username" placeholder="Enter your name...">
+        <button onclick="nextStep(0)">Next</button>
+    </div>
+
+    <!-- STEP 1: CAR -->
+    <div id="step1" class="card">
+        <h2>🚗 Car Usage</h2>
+
+        <label>Do you have a car?</label>
+        <div class="option-row">
+            <button class="opt" onclick="selectOption('hasCar','yes')">Yes</button>
+            <button class="opt" onclick="selectOption('hasCar','no')">No</button>
+        </div>
+
+        <input type="number" id="carDistance" placeholder="Daily distance (km)" class="hidden">
+
+        <button onclick="nextStep(1)">Next</button>
+    </div>
+
+    <!-- STEP 2: BIKE -->
+    <div id="step2" class="card">
+        <h2>🏍 Bike Usage</h2>
+
+        <label>Do you have a bike?</label>
+        <div class="option-row">
+            <button class="opt" onclick="selectOption('hasBike','yes')">Yes</button>
+            <button class="opt" onclick="selectOption('hasBike','no')">No</button>
+        </div>
+
+        <input type="number" id="bikeDistance" placeholder="Daily distance (km)" class="hidden">
+
+        <button onclick="nextStep(2)">Next</button>
+    </div>
+
+    <!-- STEP 3: ENERGY -->
+    <div id="step3" class="card">
+        <h2>⚡ Energy Consumption</h2>
+
+        <input type="number" id="laptopHours" placeholder="Laptop usage (hours/day)">
+        <input type="number" id="mobileHours" placeholder="Mobile usage (hours/day)">
+
+        <button onclick="calculateFootprint()">Calculate</button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="result" class="card">
+        <h2 id="greeting">Your Emissions</h2>
+
+        <div class="big-number">
+            <span id="resultDaily">0</span> kg CO₂/day
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3 id="dailyCard">0</h3>
+                <p>Daily</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="weeklyCard">0</h3>
+                <p>Weekly</p>
+            </div>
+
+            <div class="stat-box">
+                <h3 id="monthlyCard">0</h3>
+                <p>Monthly</p>
+            </div>
+        </div>
+
+        <canvas id="barChart" height="120"></canvas>
+
+        <button onclick="goToTips()">See Tips to Reduce</button>
+    </div>
+
+    <!-- TIPS -->
+    <div id="tips" class="card">
+        <h2>🌱 Reduce Your Carbon Footprint</h2>
+        <ul>
+            <li>Use public transport or carpool whenever possible.</li>
+            <li>Turn off your devices when not in use.</li>
+            <li>Walk or cycle for short distances.</li>
+            <li>Reduce screen time to save energy.</li>
+        </ul>
+
+        <button onclick="restart()">Start Again</button>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
